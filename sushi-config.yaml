@@ -56,6 +56,7 @@ dependencies:
   hl7.fhir.be.core: 2.1.2
   hl7.fhir.be.core-clinical: 1.1.0
   hl7.fhir.uv.sdc: 4.0.0
+  hl7.fhir.uv.cgm: 1.0.0
 #  hl7.fhir.us.mcode:
 #    id: mcode
 #    uri: http://hl7.org/fhir/us/mcode/ImplementationGuide/hl7.fhir.us.mcode
@@ -147,6 +148,8 @@ pages:
     title: Carepath OPAT
   carepath-antitumoral.md:
     title: Carepath Antitumoral therapy
+  carepath-diabetes-cgm.md:
+    title: Carepath Diabetes - Continuous Glucose Monitoring
   carepath-perioperative-abdominal.md:
     title: Carepath Perioperative care - abdominal
   carepath-lung-transplant.md:
@@ -204,7 +207,7 @@ menu:
     OPAT: carepath-opat.html
     Holter Monitoring: carepath-holter.html
     Antitumoral: carepath-antitumoral.html
-    Diabetes: https://build.fhir.org/ig/hl7-be/core-clinical/branches/issue-48/StructureDefinition-be-observation-diabetes.html
+    Diabetes - CGM: carepath-diabetes-cgm.html
     Perioperative Care - abdominal: carepath-perioperative-abdominal.html
     Lung Transplant: carepath-lung-transplant.html
     Overview LOINC: carepath-overview-loinc.html
