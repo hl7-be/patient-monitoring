@@ -62,18 +62,28 @@ Make sure the following tools are installed:
 
 - **Java** – required to run the IG Publisher
 - **Node.js + npm** – optional, for IGs using Node-based tooling
-- **FHIR IG Publisher** – download the latest `publisher.jar` from
-  the [official HL7 release page](https://github.com/HL7/fhir-ig-publisher/releases) and place it in: `
-  input-cache/publisher.jar``
+- **FHIR IG Publisher** – download the latest
+  [`publisher.jar`](https://github.com/HL7/fhir-ig-publisher/releases/latest/download/publisher.jar) into the shared
+  publisher folder `~/.fhir/tools/publisher/` (Windows: `%USERPROFILE%\.fhir\tools\publisher\`), or into
+  `input-cache/` of this repository
 - **Jekyll** – Download and install Ruby from rubyinstaller.org (pick the version with DevKit), then run
   `gem install jekyll bundler` to set up Jekyll.
 - **Sushi** - tool that compiles FSH files into FHIR profiles, `npm install -g fsh-sushi`
 
 ### Run the IG Publisher
 
-`java "-Dfile.encoding=UTF-8" -jar input-cache/publisher.jar -ig ig.ini`
+`java "-Dfile.encoding=UTF-8" -jar ~/.fhir/tools/publisher/publisher.jar -ig .`
+
+(or `input-cache/publisher.jar` if you put the publisher there)
 
 The output will be generated at: `output/index.html`
+
+### Build scripts
+
+This repository does not contain build scripts (`_genonce`, `_build`, `_updatePublisher`...). The IG Publisher reports
+scripts and programs committed to an IG's repository, because everyone who pulls the repository would run them. If you
+want to use them, get them from [HL7/ig-publisher-scripts](https://github.com/HL7/ig-publisher-scripts) and keep them
+on your own computer: copies in the root folder are ignored by git.
 
 ## Adding a New Carepath or Careset
 
