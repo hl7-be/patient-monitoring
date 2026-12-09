@@ -10,6 +10,17 @@ fsh-generated
 ###########################################
 /input-cache/publisher.jar
 
+# Build scripts and programs #
+##############################
+# The IG Publisher reports scripts and programs that git tracks in the IG's
+# repository. Get the scripts from https://github.com/HL7/ig-publisher-scripts
+# and keep them out of the repository.
+/_*.bat
+/_*.sh
+/_*.cmd
+/_*.ps1
+*.jar
+
 # Windows generated files #
 ###########################
 Thumbs.db
