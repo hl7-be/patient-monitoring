@@ -109,7 +109,7 @@ allows `effective[x]` to be an `effectivePeriod`, which is what a per-night or p
 - **Frequency**: One therapy report per reporting period, plus reports on request.
 - **Content**: Adherence graph, residual AHI, leak and pressure statistics as produced by the manufacturer's platform.
 - **Use**: Added to the patient file, shared externally and used for reporting back to the mutualities.
-- **FHIR**: Attached to the therapy report as `DiagnosticReport.presentedForm`.
+- **Delivery**: Sent to the EPD as a separate document (`application/pdf`), not embedded in the FHIR data.
 
 #### Outcome Module - FHIR Integration
 
@@ -246,7 +246,7 @@ The first step requested for this carepath was to assess what is already covered
 
 | Gap                        | Description                                                                                                                                                                                                                                                 |
 |----------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| No report container        | PHD defines no `DiagnosticReport` profile — it models device-to-server measurement upload, not a clinical report. The therapy report toward the EPD, including the PDF for the patient file and the mutualities, has to be defined here.                     |
+| No report container        | PHD defines no `DiagnosticReport` profile — it models device-to-server measurement upload, not a clinical report. The FHIR integration therefore exchanges observations only; the therapy report for the patient file and the mutualities is the separate PDF. |
 | Device identification      | `PhdDevice` requires an IEEE EUI-64 System-Id identifier, which comes from the Bluetooth/Continua transport. Data arriving from a manufacturer's cloud platform rather than from a direct device connection may not carry one. This needs a Belgian decision. |
 | Mask information           | The MDC nomenclature has no code for mask type or model — only `MDC_SABTE_MODE_DEV_MASK_FITTING` (a device mode) and ventilator mask-leak events. Mask information was explicitly requested, so a representation has to be chosen.                            |
 | Vendor semantic variation  | ResMed and Löwenstein report AHI and leak comparably; Philips is reported to differ, expressing some values as event counts rather than as an index or a flow rate. The exact code and unit per vendor has to be agreed so the EPD receives comparable data.  |
